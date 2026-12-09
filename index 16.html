@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<title>เกมนักสืบจิ๋ว ไขคดีปริศนาจากภัยธรรมชาติ</title>
+<meta name="claude:search" content="เกมการศึกษาภาษาไทยธีมนักสืบ เรื่องภัยพิบัติสึนามิ ผู้เล่นกรอกชื่อ ชั้น เลขที่ กลุ่ม แล้วเล่นสามด่าน ได้แก่ ค้นหาคำศัพท์ ตรวจสอบข้อเท็จจริง และรวบรวมเบาะแส ระบบเก็บคะแนนให้ครู ธีมกระดาษเก่าสีน้ำตาลเขียวม่วง คล้ายเกมปริศนา word search และควิซ">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#4a3519;--ink:#3b2a14;--paper:#f6e6c2;--paper2:#ecd4a0;--green:#5d7345;--purple:#8b2260;--gold:#d19025;--ok:#3d7a3a;--bad:#b3342b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2c200e}}
+:root[data-theme="dark"]{--bg:#2c200e}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font-family:"Prompt","Noto Sans Thai",Tahoma,sans-serif;display:flex;justify-content:center;padding:16px}
+.wrap{width:100%;max-width:760px}
+.card{background:linear-gradient(160deg,var(--paper),var(--paper2));border-radius:18px;padding:22px;box-shadow:0 6px 0 rgba(0,0,0,.25);border:3px solid #c9a35a}
+h1,h2{color:var(--purple);margin:.2em 0;line-height:1.3}
+h1{font-size:2rem;text-align:center}h2{font-size:1.5rem}
+.sub{color:var(--green);font-weight:700}
+.center{text-align:center}
+.emoji{font-size:3.2rem;text-align:center}
+button{font-family:inherit;font-size:1.05rem;font-weight:700;border:0;border-radius:12px;padding:12px 22px;background:var(--green);color:#fff;cursor:pointer;box-shadow:0 3px 0 #3d4e2d}
+button:active{transform:translateY(2px)}button:disabled{opacity:.5}
+button.alt{background:var(--purple);box-shadow:0 3px 0 #5e1642}
+button.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid #c9a35a}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+label{display:block;font-weight:600;margin-top:12px}
+input,select{width:100%;font:inherit;padding:10px 12px;border-radius:10px;border:2px solid #c9a35a;background:#fffaf0;color:var(--ink)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.g2 .full{grid-column:1/-1}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.role{background:#fffaf0;border:2px solid #c9a35a;border-radius:12px;padding:10px;text-align:center}
+.role b{display:block;color:var(--green)}
+.bar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin-bottom:8px}
+.pill{background:var(--purple);color:#fff;border-radius:99px;padding:2px 14px}
+.grid{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:10px 0;user-select:none;touch-action:manipulation}
+.cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#fffaf0;border-radius:8px;font-size:clamp(.85rem,3.6vw,1.3rem);font-weight:600;cursor:pointer;border:2px solid transparent}
+.cell.s{background:var(--gold);color:#fff}
+.cell.f{background:#b8d79a;border-color:var(--ok)}
+.words{display:flex;flex-wrap:wrap;gap:6px}
+.w{padding:4px 12px;border-radius:99px;background:#fffaf0;border:2px solid #c9a35a;font-weight:600}
+.w.f{background:var(--ok);color:#fff;border-color:var(--ok);text-decoration:line-through}
+.q{font-size:1.2rem;background:#fffaf0;border-radius:12px;padding:16px;border:2px dashed #c9a35a;margin:12px 0}
+.fb{padding:10px 14px;border-radius:10px;margin-top:10px;font-weight:600}
+.fb.ok{background:#d4ecc9;color:#24521f}.fb.no{background:#f6d3cf;color:#7d211b}
+.opt{display:block;width:100%;text-align:left;background:#fffaf0;color:var(--ink);box-shadow:none;border:2px solid #c9a35a;margin-top:8px}
+.opt.on{background:var(--gold);color:#fff}
+.opt.right{background:#b8d79a;color:#24521f;border-color:var(--ok)}.opt.wrong{background:#f6d3cf;color:#7d211b;border-color:var(--bad)}
+.big{font-size:3.4rem;font-weight:700;color:var(--green);text-align:center;line-height:1}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{padding:6px 8px;border-bottom:1px solid #c9a35a;text-align:left}
+.tw{overflow-x:auto}
+.mem{background:#fffaf0;border:2px dashed #c9a35a;border-radius:12px;padding:6px 12px 12px;margin-top:12px}
+.mem b{color:var(--purple)}
+small{opacity:.8}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section id="s-start" class="scr card">
+  <div class="emoji">🕵️‍♀️🔍🕵️‍♂️</div>
+  <div class="center sub">เกม</div>
+  <h1>นักสืบจิ๋ว<br>ไขคดีปริศนาจากภัยธรรมชาติ</h1>
+  <div class="row"><button id="b-start">START</button></div>
+  <div class="row"><button id="tbtn" class="ghost" hidden>👩‍🏫 สำหรับครู: ดูคะแนน</button></div>
+</section>
+
+<section id="s-reg" class="scr card" hidden>
+  <h2>🪪 ลงทะเบียนนักสืบ</h2>
+  <p>กรอกข้อมูลก่อนเริ่มภารกิจ คะแนนของคุณจะถูกบันทึกให้ครู</p>
+  <div class="g2">
+    <div><label for="f-grp">กลุ่มที่</label><input id="f-grp" type="number" min="1" max="99" inputmode="numeric"></div>
+    <div><label for="f-n">จำนวนสมาชิกในทีม</label><select id="f-n"><option>3</option><option>4</option><option>5</option></select></div>
+  </div>
+  <div id="mem"></div>
+  <div id="reg-err" class="fb no" hidden></div>
+  <div class="row"><button id="b-reg">เข้าสู่ภารกิจ ➜</button></div>
+</section>
+
+<section id="s-brief" class="scr card" hidden>
+  <div id="brief"></div>
+  <div class="row"><button id="b-next" class="alt">ถัดไป ➜</button></div>
+</section>
+
+<section id="s-m1" class="scr card" hidden>
+  <div class="bar"><span class="sub">คดีปริศนาที่ 1</span><span class="pill" id="m1t">⏱ 150</span><span id="m1c">0/8</span></div>
+  <h2>ค้นหาคำสำคัญเกี่ยวกับสึนามิ</h2>
+  <small>แตะตัวอักษรตัวแรก แล้วแตะตัวสุดท้ายของคำ (แนวนอน แนวตั้ง หรือแนวทแยง)</small>
+  <div class="grid" id="grid"></div>
+  <div class="words" id="wl"></div>
+  <div class="row"><button id="m1n" class="alt">ไปด่านถัดไป ➜</button></div>
+</section>
+
+<section id="s-m2" class="scr card" hidden>
+  <div class="bar"><span class="sub">ปริศนาที่ 2 : ภารกิจจับผิด</span><span id="m2c"></span></div>
+  <small>นักสืบสายตาเหยี่ยวต้องค้นหาความผิดปกติจากข่าว ข้อความนี้ถูกหรือผิด?</small>
+  <div class="q" id="m2q"></div>
+  <div class="row" id="m2b"><button id="m2t">✔ ถูกต้อง</button><button id="m2f" class="alt">✘ ไม่ถูกต้อง</button></div>
+  <div id="m2fb"></div>
+  <div class="row"><button id="m2n" hidden>ต่อไป ➜</button></div>
+</section>
+
+<section id="s-m3" class="scr card" hidden>
+  <div class="bar"><span class="sub">ปริศนาที่ 3</span></div>
+  <h2>ถึงเวลารวมทุกเบาะแส!</h2>
+  <p>หลังจากสืบคดีได้ความรู้อะไรบ้าง? เลือก <b>วิธีปฏิบัติที่ถูกต้อง</b> เมื่อเกิดแผ่นดินไหวแรงใกล้ชายฝั่ง (ถูกข้อละ +5 ผิดข้อละ −5)</p>
+  <div id="m3o"></div>
+  <div class="row"><button id="m3s">ส่งคำตอบ</button><button id="m3n" hidden>ดูผลภารกิจ ➜</button></div>
+</section>
+
+<section id="s-end" class="scr card" hidden>
+  <div class="emoji">🏅</div>
+  <h1>Mission Complete</h1>
+  <p class="center sub">ภารกิจสำเร็จ! นักสืบตัวจิ๋วทุกคนผ่านการฝึกแล้ว</p>
+  <div class="big" id="tot">0</div><div class="center">คะแนนเต็ม 100</div>
+  <p class="center" id="brk"></p>
+  <div id="sv" class="center"><small></small></div>
+  <div class="row"><button id="b-again">เล่นอีกครั้ง</button></div>
+</section>
+
+<section id="s-t" class="scr card" hidden>
+  <h2>👩‍🏫 คะแนนนักเรียน</h2>
+  <div id="t-info"><small>กำลังโหลด…</small></div>
+  <div class="tw"><table><thead><tr><th>กลุ่ม</th><th>สมาชิก</th><th>ด่าน1</th><th>ด่าน2</th><th>ด่าน3</th><th>รวม</th><th>สถานะ</th></tr></thead><tbody id="t-body"></tbody></table></div>
+  <div class="row"><button id="t-csv">⬇ ดาวน์โหลด CSV</button><button id="t-back" class="ghost">กลับ</button></div>
+</section>
+
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const show=id=>{document.querySelectorAll('.scr').forEach(e=>e.hidden=e.id!==id);scrollTo(0,0)};
+const P={members:[],grp:''},sc={m1:0,m2:0,m3:0};
+let db=null,uid=null,rows=[],unsub=null;
+
+(async()=>{
+  let u=null;
+  try{u=await claude.use('user');uid=u?await u.id():null}catch(e){}
+  try{db=await claude.use('db')}catch(e){}
+  if(!uid){try{uid=localStorage.getItem('uid')}catch(e){}
+    if(!uid){uid='l'+Math.random().toString(36).slice(2,10);try{localStorage.setItem('uid',uid)}catch(e){}}}
+  try{if(u&&await u.canEdit())$('#tbtn').hidden=false}catch(e){}
+})();
+
+const total=()=>sc.m1+sc.m2+sc.m3;
+async function save(done){
+  const rec={members:P.members,grp:P.grp,m1:sc.m1,m2:sc.m2,m3:sc.m3,total:total(),done:!!done,t:Date.now()};
+  try{localStorage.setItem('last',JSON.stringify(rec))}catch(e){}
+  if(!db||!uid)return false;
+  try{await db.doc('players/'+uid).set(rec);return true}catch(e){return false}
+}
+
+/* ---------- start & register ---------- */
+function renderMem(){
+  const n=+$('#f-n').value,box=$('#mem'),old=[...box.querySelectorAll('.mem')].map(e=>[...e.querySelectorAll('input')].map(i=>i.value));
+  box.textContent='';
+  for(let i=0;i<n;i++){
+    const d=document.createElement('div');d.className='mem';
+    d.innerHTML='<b>สมาชิกคนที่ '+(i+1)+'</b><label>ชื่อ-นามสกุล</label><input class="m-n" maxlength="60" autocomplete="off"><div class="g2"><div><label>ชั้น</label><input class="m-c" maxlength="10" placeholder="เช่น ม.2/1"></div><div><label>เลขที่</label><input class="m-o" type="number" min="1" max="99" inputmode="numeric"></div></div>';
+    const ins=d.querySelectorAll('input');if(old[i])old[i].forEach((v,k)=>ins[k].value=v);
+    box.appendChild(d);
+  }
+}
+$('#f-n').onchange=renderMem;
+$('#b-start').onclick=()=>{renderMem();show('s-reg')};
+$('#b-reg').onclick=async()=>{
+  const g=$('#f-grp').value.trim(),er=$('#reg-err');
+  const ms=[...document.querySelectorAll('.mem')].map(e=>({name:e.querySelector('.m-n').value.trim(),cls:e.querySelector('.m-c').value.trim(),no:e.querySelector('.m-o').value.trim()}));
+  if(!g||ms.some(m=>!m.name||!m.cls||!m.no)){er.textContent='กรุณากรอกกลุ่มที่ และข้อมูลสมาชิกให้ครบทุกคน';er.hidden=false;return}
+  er.hidden=true;Object.assign(P,{members:ms,grp:g});sc.m1=sc.m2=sc.m3=0;
+  briefI=0;renderBrief();show('s-brief');save(false);
+};
+
+/* ---------- briefing ---------- */
+const BR=[
+ `<h2>🔎 วันนี้เราจะเป็นนักสืบ</h2><p>แต่ละทีมจะต้องใช้การสังเกต การคิดวิเคราะห์ และการทำงานร่วมกัน เพื่อไขคดีที่เกิดจากสึนามิให้สำเร็จ</p><p>คดีนี้มี 3 ด่าน: ค้นหาคำสำคัญ → จับผิดข่าว → รวมเบาะแส</p>`,
+ `<h2>📜 กติกา</h2><p>แบ่งเป็นทีมละ 3-5 คน และเลือกหน้าที่ภายในทีม (เล่น 1 เครื่องต่อทีม และกรอกชื่อสมาชิกทุกคน)</p><div class="roles"><div class="role">🔭<b>นักสังเกต</b></div><div class="role">📓<b>นักจดบันทึก</b></div><div class="role">🔍<b>นักแกะรหัส</b></div><div class="role">🗝️<b>นักวิเคราะห์</b></div></div>`,
+ `<h2>นักสืบที่ดีต้องมีทักษะอะไร</h2><p class="sub">4 ทักษะสำคัญของนักสืบมืออาชีพ</p><div class="roles"><div class="role">👀<b>สังเกต</b></div><div class="role">❓<b>ตั้งคำถาม</b></div><div class="role">🔗<b>เชื่อมโยง</b></div><div class="role">🤝<b>ทำงานเป็นทีม</b></div></div>`];
+let briefI=0;
+function renderBrief(){$('#brief').innerHTML=BR[briefI];$('#b-next').textContent=briefI<BR.length-1?'ถัดไป ➜':'เริ่มคดีที่ 1 ➜'}
+$('#b-next').onclick=()=>{if(briefI<BR.length-1){briefI++;renderBrief()}else startM1()};
+
+/* ---------- mission 1: word search ---------- */
+const WORDS=[["สึ","น","า","มิ"],["ค","ลื่","น","ยั","ก","ษ์"],["อ","พ","ย","พ"],["เ","ตื","อ","น","ภั","ย"],["แ","ผ่","น","ดิ","น","ไ","ห","ว"],["ช","า","ย","ฝั่","ง"],["ท","ะ","เ","ล"],["ที่","สู","ง"]];
+const FILL=["ก","ข","ค","ง","จ","ด","ต","บ","ป","ม","ร","ล","ว","ส","ห","อ","า","ะ","น","ย","พ","ท","ช"];
+const N=10;let G=[],sel=null,found=new Set(),tm=null,left=0;
+function build(){
+  for(let a=0;a<200;a++){
+    G=Array.from({length:N},()=>Array(N).fill(null));let ok=true;
+    for(const w of [...WORDS].sort((a,b)=>b.length-a.length)){
+      let placed=false;
+      for(let t=0;t<100&&!placed;t++){
+        const d=[[0,1],[1,0],[1,1]][Math.random()*3|0],rev=Math.random()<.3,cs=rev?[...w].reverse():w;
+        const r=Math.random()*N|0,c=Math.random()*N|0,er=r+d[0]*(cs.length-1),ec=c+d[1]*(cs.length-1);
+        if(er>=N||ec>=N)continue;
+        if(cs.every((x,i)=>{const v=G[r+d[0]*i][c+d[1]*i];return v===null||v===x})){cs.forEach((x,i)=>G[r+d[0]*i][c+d[1]*i]=x);placed=true}
+      }
+      if(!placed){ok=false;break}
+    }
+    if(ok)break;
+  }
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(G[r][c]===null)G[r][c]=FILL[Math.random()*FILL.length|0];
+}
+function drawGrid(){
+  const g=$('#grid');g.textContent='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.className='cell';d.textContent=G[r][c];d.dataset.r=r;d.dataset.c=c;d.onclick=()=>tap(r,c);g.appendChild(d)}
+  const l=$('#wl');l.textContent='';
+  WORDS.forEach((w,i)=>{const s=document.createElement('span');s.className='w';s.id='w'+i;s.textContent=w.join('');l.appendChild(s)});
+}
+const cellEl=(r,c)=>$('#grid').children[r*N+c];
+function tap(r,c){
+  if(left<=0)return;
+  if(!sel){sel=[r,c];cellEl(r,c).classList.add('s');return}
+  const [r0,c0]=sel;cellEl(r0,c0).classList.remove('s');sel=null;
+  if(r0===r&&c0===c)return;
+  const dr=r-r0,dc=c-c0;if(!(dr===0||dc===0||Math.abs(dr)===Math.abs(dc)))return;
+  const n=Math.max(Math.abs(dr),Math.abs(dc))+1,sr=Math.sign(dr),sc2=Math.sign(dc),pts=[];
+  for(let i=0;i<n;i++)pts.push([r0+sr*i,c0+sc2*i]);
+  const key=pts.map(p=>G[p[0]][p[1]]).join('|'),rk=pts.map(p=>G[p[0]][p[1]]).reverse().join('|');
+  const i=WORDS.findIndex((w,k)=>!found.has(k)&&(w.join('|')===key||w.join('|')===rk));
+  if(i<0)return;
+  found.add(i);pts.forEach(p=>cellEl(p[0],p[1]).classList.add('f'));$('#w'+i).classList.add('f');
+  $('#m1c').textContent=found.size+'/8';
+  if(found.size===WORDS.length)endM1();
+}
+function startM1(){
+  found=new Set();sel=null;left=150;build();drawGrid();$('#m1c').textContent='0/8';$('#m1t').textContent='⏱ 150';
+  show('s-m1');clearInterval(tm);
+  tm=setInterval(()=>{left--;$('#m1t').textContent='⏱ '+Math.max(left,0);if(left<=0)endM1()},1000);
+}
+function endM1(){clearInterval(tm);left=0;sc.m1=found.size*5;save(false)}
+$('#m1n').onclick=()=>{endM1();startM2()};
+
+/* ---------- mission 2: fact check ---------- */
+const Q=[
+ ["สึนามิส่วนใหญ่เกิดจากแผ่นดินไหวใต้ท้องทะเล",true,"จริง สึนามิมักเกิดจากการเคลื่อนตัวของแผ่นเปลือกโลกใต้ทะเล"],
+ ["สึนามิมีแค่คลื่นลูกเดียว พอลูกแรกผ่านไปก็ปลอดภัยทันที",false,"ไม่จริง สึนามิมักมีคลื่นหลายลูก และลูกต่อ ๆ มาอาจใหญ่กว่า"],
+ ["ก่อนสึนามิเข้าฝั่ง น้ำทะเลอาจลดลงผิดปกติ",true,"จริง น้ำที่ลดลงผิดปกติเป็นสัญญาณเตือนอย่างหนึ่ง ต้องรีบขึ้นที่สูง"],
+ ["สึนามิเกิดขึ้นเฉพาะในฤดูร้อนเท่านั้น",false,"ไม่จริง สึนามิเกิดได้ทุกฤดูกาล เพราะเกิดจากแผ่นดินไหวหรือภูเขาไฟใต้ทะเล"],
+ ["เมื่อได้ยินประกาศเตือนภัย ควรอพยพไปที่สูงตามเส้นทางที่กำหนดทันที",true,"จริง การอพยพเร็วและตามเส้นทางช่วยลดความเสี่ยงได้มาก"]];
+let qi=0;
+function startM2(){qi=0;sc.m2=0;showQ();show('s-m2')}
+function showQ(){
+  $('#m2c').textContent=(qi+1)+'/'+Q.length;$('#m2q').textContent='“'+Q[qi][0]+'”';
+  $('#m2fb').textContent='';$('#m2n').hidden=true;$('#m2t').disabled=$('#m2f').disabled=false;
+  $('#m2n').textContent=qi===Q.length-1?'ไปด่านที่ 3 ➜':'ต่อไป ➜';
+}
+function ans(v){
+  const ok=v===Q[qi][1];if(ok)sc.m2+=8;
+  $('#m2t').disabled=$('#m2f').disabled=true;
+  const d=document.createElement('div');d.className='fb '+(ok?'ok':'no');d.textContent=(ok?'✅ ถูกต้อง! ':'❌ ยังไม่ใช่ ')+Q[qi][2];
+  $('#m2fb').textContent='';$('#m2fb').appendChild(d);$('#m2n').hidden=false;
+}
+$('#m2t').onclick=()=>ans(true);$('#m2f').onclick=()=>ans(false);
+$('#m2n').onclick=()=>{if(qi<Q.length-1){qi++;showQ()}else{save(false);startM3()}};
+
+/* ---------- mission 3: gather clues ---------- */
+const O=[["รีบขึ้นที่สูงหรืออาคารสูงทันที",1],["ลงไปดูคลื่นที่ชายหาดให้ชัด ๆ",0],["ฟังประกาศเตือนภัยและทำตามเจ้าหน้าที่",1],["ถ่ายรูปทะเลลงโซเชียลก่อน",0],["รอให้คลื่นลูกแรกมาถึงแล้วค่อยหนี",0],["เดินตามป้ายเส้นทางอพยพ",1],["หลบใต้ต้นไม้ริมชายหาด",0],["อยู่บนที่สูงจนกว่าจะประกาศว่าปลอดภัย",1]];
+let pick=new Set(),done3=false;
+function startM3(){
+  pick=new Set();done3=false;sc.m3=0;const b=$('#m3o');b.textContent='';
+  O.forEach((o,i)=>{const e=document.createElement('button');e.className='opt';e.textContent=o[0];e.onclick=()=>{if(done3)return;pick.has(i)?pick.delete(i):pick.add(i);e.classList.toggle('on')};e.id='o'+i;b.appendChild(e)});
+  $('#m3s').hidden=false;$('#m3n').hidden=true;show('s-m3');
+}
+$('#m3s').onclick=()=>{
+  done3=true;let s=0;
+  O.forEach((o,i)=>{const e=$('#o'+i);e.classList.remove('on');
+    if(o[1]&&pick.has(i)){s+=5;e.classList.add('right')}
+    else if(o[1]){e.classList.add('right');e.textContent+=' (ข้อนี้ถูก)'}
+    else if(pick.has(i)){s-=5;e.classList.add('wrong')}});
+  sc.m3=Math.max(0,s);$('#m3s').hidden=true;$('#m3n').hidden=false;
+};
+$('#m3n').onclick=async()=>{
+  $('#tot').textContent=total();
+  $('#brk').textContent=`ด่าน 1: ${sc.m1}/40 · ด่าน 2: ${sc.m2}/40 · ด่าน 3: ${sc.m3}/20`;
+  const s=$('#sv small');s.textContent='กำลังบันทึกคะแนน…';show('s-end');
+  const ok=await save(true);
+  s.textContent=ok?'✅ บันทึกคะแนนของกลุ่ม '+P.grp+' เรียบร้อยแล้ว':(db?'⚠ บันทึกไม่สำเร็จ ลองเล่นใหม่อีกครั้ง':'⚠ บันทึกลงอุปกรณ์นี้เท่านั้น (ระบบเก็บให้ครูไม่พร้อมใช้งาน)');
+};
+$('#b-again').onclick=()=>show('s-start');
+
+/* ---------- teacher ---------- */
+const mem=r=>(r.members||[{name:r.name,cls:r.cls,no:r.no}]).map(m=>m.name+' ('+m.cls+' เลขที่ '+m.no+')').join(', ');
+$('#tbtn').onclick=async()=>{
+  show('s-t');if(!db)db=await claude.use('db');
+  if(!db){$('#t-info').textContent='ไม่สามารถเชื่อมต่อฐานข้อมูล';return}
+  if(unsub)unsub();
+  unsub=db.collection('players').onSnapshot(snap=>{
+    rows=snap.docs.map(d=>d.data()).sort((a,b)=>+a.grp-+b.grp);
+    const tb=$('#t-body');tb.textContent='';
+    rows.forEach(r=>{const tr=document.createElement('tr');
+      [r.grp,mem(r),r.m1,r.m2,r.m3,r.total,r.done?'เล่นจบ':'กำลังเล่น'].forEach(v=>{const td=document.createElement('td');td.textContent=v??'';tr.appendChild(td)});tb.appendChild(tr)});
+    $('#t-info').textContent='ผู้เล่นทั้งหมด '+rows.length+' คน';
+  },()=>{$('#t-info').textContent='อ่านข้อมูลไม่สำเร็จ'});
+};
+$('#t-back').onclick=()=>{if(unsub){unsub();unsub=null}show('s-start')};
+$('#t-csv').onclick=async()=>{
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const csv='\ufeff'+['กลุ่ม,สมาชิก,ด่าน1,ด่าน2,ด่าน3,รวม,สถานะ'].concat(rows.map(r=>[r.grp,mem(r),r.m1,r.m2,r.m3,r.total,r.done?'เล่นจบ':'กำลังเล่น'].map(q).join(','))).join('\n');
+  try{const d=await claude.use('downloads');if(d)await d.save({filename:'detective-scores.csv',data:csv})}catch(e){}
+};
+</script>
+</body>
+</html>
